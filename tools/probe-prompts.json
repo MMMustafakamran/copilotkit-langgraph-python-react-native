@@ -12,7 +12,7 @@
   ]
  },
  "frontend-tools": { "prompt": "Show only open tasks", "tap": "↑", "expect": "Current filter: open" },
- "tool-based": { "prompt": "Show me a bar chart of quarterly sales", "tap": "↑" },
+ "tool-based": { "prompt": "Show me a bar chart of quarterly sales", "tap": "↑", "expect": "Q1" },
  "tool-rendering": { "prompt": "What is the weather in San Francisco?", "tap": "↑", "expect": "°" },
  "state-rendering": { "prompt": "Write a short report on electric cars", "tap": "↑", "settle": 20, "timeout": 180 },
  "shared-state": { "prompt": "Remember that I love hiking", "tap": "↑", "expect": "• " },

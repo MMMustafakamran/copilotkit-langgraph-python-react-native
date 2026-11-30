@@ -52,5 +52,9 @@ graph = create_agent(  # ADDED: see above
     model=ChatOpenAI(reasoning_effort="none", model="gpt-6-luna"),  # ADDED: see above
     tools=[send_email],  # ADDED: see above
     middleware=[CopilotKitMiddleware()],  # ADDED: see above
-    system_prompt="You are a helpful, concise assistant.",  # ADDED: see above
+    system_prompt=(  # ADDED: see above
+        "You are a helpful, concise assistant. When the user asks you to send an email, call "
+        "`send_email` right away: the tool itself asks the user to approve it, so never ask for "
+        "confirmation in the chat."
+    ),  # ADDED: see above
 )  # ADDED: see above
