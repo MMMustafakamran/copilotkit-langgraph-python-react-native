@@ -372,7 +372,7 @@
    "status": "N/A",
    "findings": [],
    "notes": [
-    "Note: no code on the page (the snippet after \"subscribe to the agent state in your frontend:\" is missing)."
+    "Note: no code on the page (\"subscribe to the agent state in your frontend:\" ends there); its Code tab is the Sub-agents web demo."
    ],
    "links": []
   },

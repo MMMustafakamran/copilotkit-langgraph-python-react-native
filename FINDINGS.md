@@ -36,7 +36,7 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 - **#11** Guardrails & DLP: `tools=[...]` makes `create_agent` raise `ValueError: The first argument must be a string or a callable with a __name__`; `screen_input`, `redact_sensitive` and `tool_call_allowed` are left to the reader.
 - **#12** Governed Action Approval UI (useInterrupt path): `agent.py` shows only the `send_email` tool; the agent around it and `deliver_email` are left to the reader.
 - **#15** Configurable: Python fragments only (`graph` and `AgentState` are never defined on the page); run with `build_agent` around the Frontend Tools graph.
-- **#16** Subgraphs: no code on the page; "All you need to do is subscribe to the agent state in your frontend:" is followed by nothing.
+- **#16** Subgraphs: no code on the page; "All you need to do is subscribe to the agent state in your frontend:" is followed by nothing, and the Code tab beside the demo shows the Sub-agents web demo (`subagents.py`, Next.js `page.tsx`), no subgraph.
 - **#17** Markdown Rendering and Multimodal Attachments: the message list the snippets plug into is left to the reader (harness list added).
 - **#18** Prebuilt Components / Markdown: `react-native-streamdown` needs `react-native-worklets` Bundle Mode (Babel plugin, Metro config, a Metro patch), only described in that library's own guide.
 - **#19** Pausing the Agent for Input: `interrupt_agent.py` uses `ZoneInfo("America/Los_Angeles")`, which needs the `tzdata` package on Windows (no system time zone database); the page doesn't say so.
