@@ -10,7 +10,7 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 
 **#1** The frontend renders a `researcher` agent's `status`, `draft`, `completed` and `total`, but the page never gives that agent: its LangGraph code is the Shared State notes agent (`shared_state_read_write.py`, `create_agent(..., tools=[set_notes])`), which writes only `notes`.
 - **Doc:** "To check it, ask the researcher agent to write a report. The status line and the counter change while the agent runs, and the draft grows as the agent updates `draft` in its state."
-- **Result:** the agent answers in the chat, but `ResearchProgress` stays at "Idle" / "0 of ? complete"; nothing on the page writes those keys. The harness registers the shown agent as `researcher` (`CHANGED:` wiring in `MyCopilotApp/runtime/pages-server.ts`).
+- **Result:** the agent writes the report in the chat, but `ResearchProgress` stays at "Idle" / "0 of ? complete" (CI probe run 46416239935); nothing on the page writes those keys. The harness registers the shown agent as `researcher` (`CHANGED:` wiring in `MyCopilotApp/runtime/pages-server.ts`).
 
 ### [Sub-agents](https://docs.copilotkit.ai/react-native/langgraph-python/multi-agent/subagents)
 
@@ -39,4 +39,5 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 - **#16** Subgraphs: no code on the page; "All you need to do is subscribe to the agent state in your frontend:" is followed by nothing, and the Code tab beside the demo shows the Sub-agents web demo (`subagents.py`, Next.js `page.tsx`), no subgraph.
 - **#17** Markdown Rendering and Multimodal Attachments: the message list the snippets plug into is left to the reader (harness list added).
 - **#18** Prebuilt Components / Markdown: `react-native-streamdown` needs `react-native-worklets` Bundle Mode (Babel plugin, Metro config, a Metro patch), only described in that library's own guide.
+- **#20** Components as Tools: the agent shown (`frontend_tools.py`, "You are a helpful, concise assistant.") is never told to supply data, so "a bar chart of quarterly sales" draws the chart with no values (2 of 2 CI probe runs: title only, then Q1–Q4 at zero) and asks for the figures; the page says it "renders in the chat with the data from the agent".
 - **#19** Pausing the Agent for Input: `interrupt_agent.py` uses `ZoneInfo("America/Los_Angeles")`, which needs the `tzdata` package on Windows (no system time zone database); the page doesn't say so.

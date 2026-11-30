@@ -120,7 +120,8 @@
    "status": "✅",
    "findings": [],
    "notes": [
-    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13.",
+    "Note: the agent shown never supplies chart data, so the chart renders with no values."
    ],
    "links": []
   },
